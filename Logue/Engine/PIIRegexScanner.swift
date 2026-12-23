@@ -237,6 +237,12 @@ enum PIIRegexScanner {
             pattern: #"\b0x[a-fA-F0-9]{40}\b"#,
             detail: "Ethereum wallet address"
         ),
+        // Crypto wallet addresses (Nano / XNO): "nano_" or legacy "xrb_" + 60 base32 chars
+        Rule(
+            pattern: #"\b(?:nano|xrb)_[13][13-9a-km-uw-z]{59}\b"#,
+            detail: "Nano (XNO) wallet address",
+            options: []
+        ),
     ]
 
     // MARK: - Credentials
